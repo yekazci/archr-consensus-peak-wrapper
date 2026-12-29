@@ -1,0 +1,20 @@
+# Ignore everything, then allow this pipeline's own files by name.
+#
+# Why an explicit allow-list rather than a list of things to exclude: every run
+# writes its output INTO this directory, as <out_dir>/ with per-group
+# subdirectories, BED and RDS peak sets, and derived metadata .txt files. A
+# deny-list has to anticipate every output name a user might choose. This way a
+# run's output can never be committed by accident, and adding a file to the
+# repository is a deliberate act.
+#
+# Note that `*` matches dotfiles too, so .gitignore itself needs allowing or
+# `git add .gitignore` is refused in a fresh repository.
+
+*
+
+!.gitignore
+!README.md
+!createIterativeOverlapPeakSet.R
+!run_consensus_peaks.sh
+!example_metadata_with_subgroups.txt
+!example_metadata_without_subgroups.txt
